@@ -64,7 +64,7 @@ function device(reduced = false) {
 }
 
 test('all inline scripts parse', () => {
-  for (const [, source] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(source);
+  for (const [, source] of html.matchAll(/<script\b(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(source);
 });
 
 test('every visibility stop clears the real simulation state and repaints', () => {
